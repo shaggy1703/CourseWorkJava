@@ -1,0 +1,49 @@
+package pro.sky.java.course2.examiner_service.domain;
+
+import java.util.Objects;
+
+public class Question {
+    private final String question;
+    private final String answer;
+
+    public Question(String question, String answer) {
+        if (question == null || question.trim().isEmpty()) {
+            throw new IllegalArgumentException("Вопрос не может быть пустым");
+        }
+        if (answer == null || answer.trim().isEmpty()) {
+            throw new IllegalArgumentException("Ответ не может быть пустым");
+        }
+        this.question = question.trim();
+        this.answer = answer.trim();
+    }
+
+    public String getQuestion() {
+        return question;
+    }
+
+    public String getAnswer() {
+        return answer;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Question questionObj = (Question) o;
+        return Objects.equals(question, questionObj.question) &&
+                Objects.equals(answer, questionObj.answer);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(question, answer);
+    }
+
+    @Override
+    public String toString() {
+        return "Question{" +
+                "question='" + question + '\'' +
+                ", answer='" + answer + '\'' +
+                '}';
+    }
+}
